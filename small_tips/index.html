@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>温馨提示</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #fff; }
+        .tip-box { 
+            position: absolute; 
+            padding: 15px; 
+            border-radius: 8px; 
+            font-family: "微软雅黑", sans-serif; 
+            font-size: 16px; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+            transition: all 0.5s;
+        }
+        .final-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            padding: 20px;
+            background: pink;
+            border-radius: 10px;
+            font-family: "微软雅黑", sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: none;
+        }
+        #closeBtn {
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: lightpink;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="final-box">
+        其实，我最想说的是<br>我真的很想你
+        <button id="closeBtn">收到啦</button>
+    </div>
+
+    <script>
+        // 温馨提示语（可自定义修改）
+        const tips = [
+            '今天降温了，记得加件外套呀',
+            '工作再忙也要记得喝水哦',
+            '中午要好好吃饭，别对付',
+            '累了就休息一下，别硬撑',
+            '晚上早点睡觉，不要熬夜啦',
+            '看到好看的云，想起你会喜欢',
+            '今天也有在想你呀',
+            '你的笑容比阳光还暖',
+            '照顾好自己，我会担心的',
+            '不管怎样，我都在的',
+            '记得吃水果，补充维生素',
+            '走路小心点，别玩手机啦',
+            '今天也要开开心心的',
+            '遇到不开心的事可以跟我说',
+            '你真的很棒，别怀疑自己'
+        ];
+
+        // 背景颜色
+        const bgColors = [
+            'lightpink', 'skyblue', 'lightgreen', 'lavender',
+            'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine'
+        ];
+
+        // 屏幕尺寸
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+        const boxes = [];
+
+        // 创建提示窗口
+        function createTipBox() {
+            const box = document.createElement('div');
+            box.className = 'tip-box';
+            box.innerText = tips[Math.floor(Math.random() * tips.length)];
+            box.style.background = bgColors[Math.floor(Math.random() * bgColors.length)];
+            
+            // 随机位置（确保在屏幕内）
+            const width = 200;
+            const height = 80;
+            const x = Math.random() * (screenWidth - width);
+            const y = Math.random() * (screenHeight - height);
+            box.style.left = x + 'px';
+            box.style.top = y + 'px';
+            box.style.width = width + 'px';
+            box.style.height = height + 'px';
+
+            document.body.appendChild(box);
+            boxes.push(box);
+        }
+
+        // 批量创建窗口
+        for (let i = 0; i < 30; i++) {
+            setTimeout(createTipBox, i * 100); // 每隔100ms创建一个
+        }
+
+        // 逐个关闭窗口
+        setTimeout(() => {
+            let index = 0;
+            const closeInterval = setInterval(() => {
+                if (index < boxes.length) {
+                    boxes[index].style.opacity = '0'; // 淡出效果
+                    setTimeout(() => boxes[index].remove(), 500); // 移除元素
+                    index++;
+                } else {
+                    clearInterval(closeInterval);
+                    // 显示最终窗口
+                    document.querySelector('.final-box').style.display = 'block';
+                }
+            }, 50); // 每隔50ms关闭一个
+        }, 3000); // 3秒后开始关闭
+
+        // 关闭最终窗口
+        document.getElementById('closeBtn').onclick = () => {
+            document.querySelector('.final-box').style.display = 'none';
+        };
+    </script>
+</body>
+</html>
